@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "274323512933",
+    "project_id": "raiseit-prod",
+    "storage_bucket": "raiseit-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:274323512933:android:4ba4cbe7711257658ff08c",
+        "android_client_info": {
+          "package_name": "com.app.raiseit.raiseit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxQ1Vm6OepodtASfLq_8tJOPJ-QuBx9TM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
