@@ -1,21 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:raiseit/core/themes/app_colors.dart';
 
 class AppTheme {
-  static const Color _seedColor = Colors.deepPurple;
-
   static final ThemeData lightTheme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: _seedColor,
-      brightness: Brightness.light,
-    ),
+    colorScheme: AppColors.lightColorScheme,
     useMaterial3: true,
   );
 
   static final ThemeData darkTheme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: _seedColor,
-      brightness: Brightness.dark,
-    ),
+    colorScheme: AppColors.darkColorScheme,
     useMaterial3: true,
   );
 }

@@ -23,6 +23,7 @@ dependencies:
   cloud_firestore: ^5.0.0
   google_sign_in: ^6.0.0
   flutter_bloc: ^9.0.0
+  country_code_picker: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -43,6 +44,8 @@ flutter:
     - assets/images/auth/img_google.png
     - assets/images/auth/img_fb.png
     - assets/images/auth/img_auth_banner.png
+    - assets/images/auth/img_mobile_verification.png
+    - assets/images/auth/img_otp_verification.png
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:raiseit/core/themes/app_theme.dart';
-import 'package:raiseit/presentation/auth/phone_verification_page.dart';
 import 'package:raiseit/presentation/splash/splash_page.dart';
 
 import 'auth/authentication_page.dart';
@@ -22,7 +21,7 @@ class MyApp extends StatelessWidget {
       routes: {
         AuthenticationPage.routeName: (context) => const AuthenticationPage(),
         OnboardingPage.routeName: (_) => const OnboardingPage(),
-        PhoneVerificationPage.routeName: (_) => const PhoneVerificationPage(),
+        //PhoneVerificationPage.routeName: (_) => const PhoneVerificationPage(),
       },
       localizationsDelegates: const [
         AppLocalizations.delegate,

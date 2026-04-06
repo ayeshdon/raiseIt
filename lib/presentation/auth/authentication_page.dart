@@ -5,11 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:raiseit/core/utils/context_l10n.dart';
 import 'package:raiseit/data/repositories/auth_repository_impl.dart';
-import 'package:raiseit/domain/repositories/auth_repository.dart';
 import 'package:raiseit/domain/usecases/sign_in_with_google_usecase.dart';
 import 'package:raiseit/presentation/auth/auth_cubit.dart';
 import 'package:raiseit/presentation/auth/auth_state.dart';
-import 'package:raiseit/presentation/auth/phone_verification_page.dart';
 import 'package:raiseit/presentation/auth/social_login_button.dart';
 
 class AuthenticationPage extends StatelessWidget {
@@ -48,9 +46,9 @@ class _AuthenticationView extends StatelessWidget {
         child: BlocListener<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.status == AuthStatus.success) {
-              Navigator.of(context).pushReplacementNamed(
-                PhoneVerificationPage.routeName,
-              );
+              // Navigator.of(context).pushReplacementNamed(
+              //   PhoneVerificationPage.routeName,
+              // );
             } else if (state.status == AuthStatus.failure) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(state.errorMessage ?? 'Error')),
