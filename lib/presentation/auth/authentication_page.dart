@@ -11,6 +11,7 @@ import 'package:raiseit/presentation/auth/auth_cubit.dart';
 import 'package:raiseit/presentation/auth/auth_state.dart';
 import 'package:raiseit/presentation/auth/social_login_button.dart';
 import 'package:raiseit/presentation/dashboard/ui/dashboard_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class AuthenticationPage extends StatelessWidget {
   static const String routeName = '/authentication';
@@ -48,9 +49,7 @@ class _AuthenticationView extends StatelessWidget {
         child: BlocListener<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.status == AuthStatus.success) {
-              Navigator.of(context).pushReplacementNamed(
-                DashboardScreen.routeName,
-              );
+              context.go(DashboardScreen.routeName);
             } else if (state.status == AuthStatus.failure) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(state.errorMessage ?? 'Error')),

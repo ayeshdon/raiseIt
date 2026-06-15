@@ -9,6 +9,7 @@ import 'package:raiseit/presentation/auth/get_current_user_usecase.dart';
 import 'package:raiseit/presentation/dashboard/ui/dashboard_screen.dart';
 import 'package:raiseit/presentation/splash/splash_cubit.dart';
 import 'package:raiseit/presentation/splash/splash_state.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashPage extends StatelessWidget {
   static const String routeName = '/';
@@ -39,9 +40,9 @@ class _SplashView extends StatelessWidget {
     return BlocListener<SplashCubit, SplashState>(
       listener: (context, state) {
         if (state.status == SplashStatus.authenticated) {
-          Navigator.of(context).pushReplacementNamed(DashboardScreen.routeName);
+          context.go(DashboardScreen.routeName);
         } else if (state.status == SplashStatus.unauthenticated) {
-          Navigator.of(context).pushReplacementNamed(OnboardingPage.routeName);
+          context.go(OnboardingPage.routeName);
         }
       },
       child: _splashContent(),

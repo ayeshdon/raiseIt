@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:raiseit/core/utils/context_l10n.dart';
 import 'package:raiseit/presentation/auth/authentication_page.dart';
+import 'package:go_router/go_router.dart';
 
 class OnboardingPage extends StatefulWidget {
   static const String routeName = '/onboarding';
@@ -54,8 +55,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         curve: Curves.easeOut,
       );
     } else {
-      Navigator.of(context).pushReplacementNamed(AuthenticationPage.routeName);
-
+      context.go(AuthenticationPage.routeName);
     }
   }
 

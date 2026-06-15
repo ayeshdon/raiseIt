@@ -106,8 +106,7 @@ class _TopBar extends StatelessWidget {
           debugPrint("Logout action selected");
           try {
             await FirebaseAuth.instance.signOut();
-            Navigator.of(context).pushNamedAndRemoveUntil(
-                OnboardingPage.routeName, (route) => false);
+            context.go(OnboardingPage.routeName);
           } catch (e, st) {
             debugPrint('Firebase signOut failed: $e\n$st');
             ScaffoldMessenger.of(context).showSnackBar(
