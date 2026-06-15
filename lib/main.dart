@@ -7,11 +7,12 @@ import 'package:raiseit/presentation/main_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  AppConfig.init(AppEnvironment.prod);
+  AppConfig.init(AppEnvironment.dev);
 
   await Firebase.initializeApp(
     options: ProdFirebaseOptions.currentPlatform,
   );
+  //await  setupServiceLocator();
 
-  runApp(const MyApp());
+  runApp(MyApp());
 }
