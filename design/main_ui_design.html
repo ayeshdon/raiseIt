@@ -1,0 +1,525 @@
+
+<h2 class="sr-only">ChitPass complete mobile app screen flow — 12 screens displayed as a scrollable gallery of phone mockups with white theme and purple accent.</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;background:#f2f2f7}
+.page{padding:24px 16px 40px}
+.gallery-title{font-size:13px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;text-align:center;margin-bottom:6px}
+.gallery-sub{font-size:12px;color:#bbb;text-align:center;margin-bottom:24px}
+.gallery{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.screen-label{font-size:11px;font-weight:700;color:#6c5ce7;text-align:center;letter-spacing:.3px}
+.phone{width:200px;border-radius:32px;background:#fff;border:5px solid #1c1c1e;overflow:hidden;position:relative}
+.ph-inner{border-radius:27px;overflow:hidden;background:#fff}
+.sb{height:28px;background:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:0 13px 4px;position:relative;flex-shrink:0}
+.notch{width:64px;height:17px;background:#1c1c1e;border-radius:0 0 11px 11px;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.sb-t{font-size:9px;font-weight:700;color:#111;z-index:1}
+.sb-r{display:flex;gap:3px;align-items:center;z-index:1}
+
+.scr{display:flex;flex-direction:column;height:432px;background:#fff;overflow:hidden}
+
+.P{color:#6c5ce7}
+.TB{display:flex;align-items:center;justify-content:space-between;padding:7px 12px 6px;border-bottom:1px solid #f0eeff;flex-shrink:0}
+.TB-t{font-size:10px;font-weight:800;color:#111}
+.bk{font-size:9px;font-weight:700;color:#6c5ce7;background:none;border:none;cursor:pointer}
+.av{width:24px;height:24px;border-radius:50%;background:#6c5ce7;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;flex-shrink:0}
+.av-g{background:#1D9E75}
+.av-o{background:#f59e0b}
+.sc{flex:1;overflow-y:auto;padding:10px}
+.sc::-webkit-scrollbar{width:0}
+.card{background:#fff;border:1px solid #ede9ff;border-radius:12px;padding:10px;margin-bottom:8px}
+.card-p{background:#f5f3ff;border:1px solid #ddd8fd;border-radius:12px;padding:10px;margin-bottom:8px}
+.h1{font-size:10px;font-weight:800;color:#111;margin-bottom:2px}
+.sub{font-size:9px;color:#999}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:700}
+.bg{background:#e8f8f2;color:#0F6E56}
+.bp{background:#f0eeff;color:#534AB7}
+.br{background:#fff0f0;color:#a32d2d}
+.ba{background:#fffbeb;color:#854F0B}
+.ldot{width:5px;height:5px;border-radius:50%;background:#1D9E75;display:inline-block}
+.btn-p{width:100%;padding:8px;border-radius:10px;background:#6c5ce7;color:#fff;font-size:9px;font-weight:800;border:none;cursor:pointer;font-family:inherit}
+.btn-o{width:100%;padding:8px;border-radius:10px;background:#fff;color:#6c5ce7;font-size:9px;font-weight:800;border:2px solid #6c5ce7;cursor:pointer;font-family:inherit}
+.btn-g{width:100%;padding:8px;border-radius:10px;background:#f5f3ff;color:#6c5ce7;font-size:9px;font-weight:800;border:none;cursor:pointer;font-family:inherit}
+.row2{display:flex;gap:6px}
+.btn-sp{flex:1;padding:7px;border-radius:9px;background:#6c5ce7;color:#fff;font-size:9px;font-weight:800;border:none;cursor:pointer}
+.btn-so{flex:1;padding:7px;border-radius:9px;background:#fff;color:#6c5ce7;font-size:9px;font-weight:800;border:1.5px solid #6c5ce7;cursor:pointer}
+.btn-sr{flex:1;padding:7px;border-radius:9px;background:#fff0f0;color:#e53e3e;font-size:9px;font-weight:800;border:1.5px solid #feb2b2;cursor:pointer}
+.btn-sa{flex:1;padding:7px;border-radius:9px;background:#fffbeb;color:#b45309;font-size:9px;font-weight:800;border:1.5px solid #fde68a;cursor:pointer}
+.sec{font-size:8px;font-weight:800;color:#bbb;text-transform:uppercase;letter-spacing:.7px;margin:10px 0 5px}
+.li{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;background:#fff;border:1px solid #f0eeff;border-radius:9px;margin-bottom:5px}
+.li-t{font-size:9px;font-weight:700;color:#111}
+.li-s{font-size:8px;color:#bbb}
+.chev{font-size:11px;color:#ddd}
+.inp{width:100%;padding:8px 10px;border-radius:9px;background:#f9f8ff;border:1.5px solid #e8e4ff;color:#111;font-size:9px;font-family:inherit;outline:none;margin-bottom:8px}
+.inp-l{font-size:8px;font-weight:700;color:#aaa;margin-bottom:4px}
+.divhr{height:1px;background:#f0eeff;margin:8px 0}
+.bnav{display:flex;border-top:1px solid #f0eeff;flex-shrink:0}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 0 8px;gap:2px;background:none;border:none;cursor:pointer}
+.nb-l{font-size:8px;color:#ccc;font-weight:700}
+.nb.on .nb-l{color:#6c5ce7}
+.bub{background:#f9f8ff;border:1px solid #ede9ff;border-radius:10px 10px 10px 2px;padding:7px 9px;margin-bottom:7px;max-width:88%}
+.bf{font-size:8px;font-weight:800;color:#6c5ce7;margin-bottom:2px}
+.bt{font-size:9px;color:#333;line-height:1.45}
+.btime{font-size:8px;color:#ccc;margin-top:3px}
+.bacts{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.bact{padding:2px 7px;border-radius:14px;font-size:8px;font-weight:700;cursor:pointer;font-family:inherit;background:#fff;border:1px solid}
+.br2{border-color:#1D9E75;color:#1D9E75}
+.bi{border-color:#b45309;color:#b45309}
+.bd{border-color:#e53e3e;color:#e53e3e}
+.rc{display:inline-flex;align-items:center;gap:2px;background:#e8f8f2;color:#0F6E56;padding:2px 6px;border-radius:12px;font-size:8px;font-weight:700}
+.ic{display:inline-flex;align-items:center;gap:2px;background:#fffbeb;color:#854F0B;padding:2px 6px;border-radius:12px;font-size:8px;font-weight:700}
+.mybub{background:#6c5ce7;border-radius:10px 10px 2px 10px;padding:7px 9px;max-width:85%}
+.mytext{font-size:9px;color:#fff;line-height:1.45}
+.myfooter{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:4px}
+.mytime{font-size:8px;color:rgba(255,255,255,.55)}
+.myrc{background:rgba(255,255,255,.2);color:#fff;font-size:8px;padding:1px 6px;border-radius:10px;font-weight:700}
+.chat-area{flex:1;overflow-y:auto;padding:8px 10px}
+.chat-area::-webkit-scrollbar{width:0}
+.ibar{padding:6px 10px 10px;border-top:1px solid #f0eeff;display:flex;gap:5px;align-items:center;flex-shrink:0}
+.cinp{flex:1;padding:7px 10px;border-radius:18px;background:#f5f3ff;border:1.5px solid #e8e4ff;color:#111;font-size:9px;font-family:inherit;outline:none}
+.sbtn{width:26px;height:26px;border-radius:50%;background:#6c5ce7;border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sbtn-g{background:#1D9E75}
+.ctrl{display:flex;gap:5px;padding:6px 10px;border-bottom:1px solid #f0eeff;flex-shrink:0}
+.tabs{display:flex;border-bottom:1px solid #f0eeff;flex-shrink:0}
+.tab{flex:1;padding:7px;text-align:center;font-size:8px;font-weight:800;color:#ccc;border:none;background:transparent;border-bottom:2px solid transparent;cursor:pointer}
+.tab.on{color:#6c5ce7;border-bottom-color:#6c5ce7}
+.paycard{background:#f5f3ff;border:1.5px solid #ddd8fd;border-radius:12px;padding:10px;margin-bottom:10px}
+.pay-l{font-size:8px;font-weight:800;color:#9b8fef;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+.pay-a{font-size:20px;font-weight:800;color:#111;font-family:monospace}
+.pay-n{font-size:8px;color:#aaa}
+.code-box{background:#f5f3ff;border:1.5px solid #ddd8fd;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+.code-l{font-size:8px;font-weight:800;color:#9b8fef;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.code-n{font-size:22px;font-weight:800;color:#6c5ce7;letter-spacing:7px;font-family:monospace;margin-bottom:8px}
+.cpbtn{background:#6c5ce7;border:none;border-radius:6px;padding:3px 10px;color:#fff;font-size:8px;font-weight:800;font-family:inherit;cursor:pointer}
+.free{background:#e8f8f2;border:1px solid #9FE1CB;border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.free-t{font-size:9px;font-weight:800;color:#0F6E56}
+.free-s{font-size:8px;color:#1D9E75;margin-top:1px}
+.ob-illo{width:140px;height:140px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:0 auto 10px}
+.dots{display:flex;gap:4px;justify-content:center;margin-bottom:10px}
+.dot{width:6px;height:6px;border-radius:3px;background:#e8e4ff;transition:all .3s}
+.dot.a{width:16px;background:#6c5ce7}
+.join-big{width:100%;padding:10px;border-radius:10px;background:#f5f3ff;border:2px solid #ddd8fd;color:#6c5ce7;font-size:20px;font-weight:800;font-family:monospace;text-align:center;letter-spacing:8px;outline:none;margin-bottom:10px}
+.pban{background:#fffbeb;border-bottom:1px solid #fde68a;padding:5px;text-align:center;font-size:8px;font-weight:700;color:#b45309;flex-shrink:0}
+</style>
+
+<div class="page">
+<div class="gallery-title">ChitPass — Full screen flow</div>
+<div class="gallery-sub">White theme · Purple accent · All 12 screens</div>
+
+<div class="gallery">
+
+<!-- 1. ONBOARDING 1 -->
+<div class="phone-wrap">
+<div class="screen-label">01 · Onboarding — Ask</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 16px 16px">
+      <div class="ob-illo" style="background:#f0eeff">
+        <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+          <rect x="15" y="20" width="62" height="72" rx="10" fill="#fff" stroke="#c8c0f8" stroke-width="1.5"/>
+          <rect x="25" y="36" width="42" height="7" rx="3.5" fill="#c8c0f8"/>
+          <rect x="25" y="48" width="30" height="7" rx="3.5" fill="#e0dbfc"/>
+          <rect x="25" y="60" width="36" height="7" rx="3.5" fill="#e0dbfc"/>
+          <rect x="25" y="72" width="24" height="7" rx="3.5" fill="#e0dbfc"/>
+          <circle cx="76" cy="32" rx="18" ry="18" fill="#6c5ce7"/>
+          <path d="M67 32l6 6L84 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:5px;line-height:1.2">Ask without hesitation</div>
+        <div style="font-size:10px;color:#888;line-height:1.6">Send questions and ideas to your tutor in real time — no need to raise your hand.</div>
+      </div>
+      <div style="width:100%">
+        <div class="dots"><div class="dot a"></div><div class="dot"></div><div class="dot"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:9px;font-weight:700;color:#ccc">Skip</span>
+          <button class="btn-p" style="width:auto;padding:8px 18px;border-radius:18px">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 2. ONBOARDING 2 -->
+<div class="phone-wrap">
+<div class="screen-label">02 · Onboarding — Control</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 16px 16px">
+      <div class="ob-illo" style="background:#e8f8f2">
+        <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+          <rect x="10" y="14" width="54" height="42" rx="8" fill="#fff" stroke="#7dddb8" stroke-width="1.5"/>
+          <rect x="20" y="24" width="34" height="6" rx="3" fill="#9fe1cb"/>
+          <rect x="20" y="33" width="24" height="6" rx="3" fill="#c8f2e6"/>
+          <rect x="20" y="42" width="28" height="6" rx="3" fill="#c8f2e6"/>
+          <rect x="42" y="50" width="54" height="40" rx="8" fill="#fff" stroke="#1D9E75" stroke-width="1.5"/>
+          <rect x="52" y="60" width="34" height="6" rx="3" fill="#1D9E75"/>
+          <rect x="52" y="69" width="24" height="6" rx="3" fill="#9fe1cb"/>
+          <circle cx="82" cy="80" rx="6" ry="6" fill="#1D9E75"/>
+          <path d="M78.5 80l2.5 2.5 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:5px;line-height:1.2">Tutors stay in control</div>
+        <div style="font-size:10px;color:#888;line-height:1.6">Mark chits as read, flag irrelevant ones, or remove them. Pause or end sessions anytime.</div>
+      </div>
+      <div style="width:100%">
+        <div class="dots"><div class="dot"></div><div class="dot a"></div><div class="dot"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:9px;font-weight:700;color:#ccc">Skip</span>
+          <button class="btn-p" style="width:auto;padding:8px 18px;border-radius:18px">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 3. ONBOARDING 3 -->
+<div class="phone-wrap">
+<div class="screen-label">03 · Onboarding — Join</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 16px 16px">
+      <div class="ob-illo" style="background:#fff4e6">
+        <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+          <rect x="18" y="12" width="72" height="40" rx="9" fill="#fff" stroke="#fcd09a" stroke-width="1.5"/>
+          <text x="54" y="37" text-anchor="middle" font-size="18" font-weight="800" fill="#f59e0b" font-family="-apple-system,sans-serif">483719</text>
+          <rect x="10" y="62" width="88" height="40" rx="9" fill="#fff" stroke="#fcd09a" stroke-width="1.5"/>
+          <rect x="22" y="73" width="18" height="18" rx="3" fill="#fde68a"/>
+          <rect x="26" y="77" width="10" height="10" rx="2" fill="#f59e0b" opacity=".6"/>
+          <rect x="46" y="75" width="38" height="5" rx="2.5" fill="#fde68a"/>
+          <rect x="46" y="84" width="26" height="5" rx="2.5" fill="#fef3c7"/>
+        </svg>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:5px;line-height:1.2">Join in one tap</div>
+        <div style="font-size:10px;color:#888;line-height:1.6">Enter a 6-digit code or scan a QR. First session free, then LKR 500 each.</div>
+      </div>
+      <div style="width:100%">
+        <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot a"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:9px;font-weight:700;color:#ccc">Skip</span>
+          <button class="btn-p" style="width:auto;padding:8px 18px;border-radius:18px;background:#111">Get started</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 4. LOGIN -->
+<div class="phone-wrap">
+<div class="screen-label">04 · Login</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 16px 16px">
+      <div style="width:44px;height:44px;border-radius:14px;background:#6c5ce7;display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect x="2" y="5" width="20" height="19" rx="4" fill="rgba(255,255,255,.18)"/><rect x="4" y="3" width="20" height="19" rx="4" fill="white"/><rect x="8" y="8" width="12" height="2.5" rx="1.25" fill="#6c5ce7"/><rect x="8" y="12.5" width="9" height="2.5" rx="1.25" fill="#a29bfe"/><rect x="8" y="17" width="10.5" height="2.5" rx="1.25" fill="#a29bfe"/></svg>
+      </div>
+      <div style="font-size:16px;font-weight:800;color:#111;margin-bottom:3px">ChitPass</div>
+      <div style="font-size:9px;color:#999;text-align:center;line-height:1.6;margin-bottom:14px">Pass questions to your tuition master<br>silently, in real time.</div>
+      <div style="background:#f5f3ff;border:1px solid #e0dbfc;border-radius:10px;padding:9px 11px;font-size:9px;color:#534AB7;line-height:1.7;text-align:center;margin-bottom:14px;width:100%">
+        <strong>Create session</strong> = tutor &nbsp;·&nbsp; <strong>Join session</strong> = student
+      </div>
+      <button style="display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:9px;border-radius:10px;font-size:9px;font-weight:800;border:1.5px solid #e0e0e0;background:#fff;color:#111;font-family:inherit;margin-bottom:7px">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <button style="display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:9px;border-radius:10px;font-size:9px;font-weight:800;border:none;background:#1877f2;color:#fff;font-family:inherit;margin-bottom:10px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Continue with Facebook
+      </button>
+      <div style="font-size:8px;color:#ccc;text-align:center;line-height:1.7">By continuing you agree to Terms &amp; Privacy Policy</div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 5. TUTOR DASHBOARD -->
+<div class="phone-wrap">
+<div class="screen-label">05 · Tutor dashboard</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><div><div style="font-size:8px;color:#bbb;font-weight:700">Good afternoon,</div><div style="font-size:12px;font-weight:800;color:#111">Arjun Sir</div></div><div class="av">AS</div></div>
+    <div class="sc">
+      <div class="card">
+        <div style="font-size:8px;font-weight:700;color:#ccc;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">Active session</div>
+        <div class="badge bg" style="margin-bottom:6px"><span class="ldot"></span>&nbsp;Live now</div>
+        <div class="h1" style="margin-bottom:1px">Physics — Grade 11</div>
+        <div class="sub" style="margin-bottom:8px">5 students · 8 chits · 2:10 PM</div>
+        <div class="row2">
+          <button class="btn-sp">Open session</button>
+          <button class="btn-so">Share code</button>
+        </div>
+      </div>
+      <div class="free">
+        <div><div class="free-t">Free session used today</div><div class="free-s">Next: LKR 500.00</div></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#1D9E75" stroke-width="1.5"/><path d="M2 11h20" stroke="#1D9E75" stroke-width="1.5"/></svg>
+      </div>
+      <button class="btn-g" style="margin-bottom:10px;opacity:.45">+ New session (active ongoing)</button>
+      <div class="sec">Past sessions</div>
+      <div class="li"><div><div class="li-t">Chemistry — Gr.10</div><div class="li-s">Apr 30 · 12 chits</div></div><span class="chev">›</span></div>
+      <div class="li"><div><div class="li-t">Maths — Gr.11</div><div class="li-s">Apr 28 · 7 chits</div></div><span class="chev">›</span></div>
+      <div class="li"><div><div class="li-t">Physics — Gr.9</div><div class="li-s">Apr 25 · 15 chits</div></div><span class="chev">›</span></div>
+    </div>
+    <div class="bnav">
+      <button class="nb on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#6c5ce7" stroke-width="2" fill="#f0eeff"/></svg><span class="nb-l">Home</span></button>
+      <button class="nb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ccc" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg><span class="nb-l">New</span></button>
+      <button class="nb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#ccc" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg><span class="nb-l">History</span></button>
+      <button class="nb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#ccc" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg><span class="nb-l">Profile</span></button>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 6. NEW SESSION -->
+<div class="phone-wrap">
+<div class="screen-label">06 · Create session</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><button class="bk">← Back</button><div class="TB-t">New session</div><div style="width:30px"></div></div>
+    <div class="sc">
+      <div class="paycard">
+        <div class="pay-l">Session fee</div>
+        <div class="pay-a">LKR 500.00</div>
+        <div class="pay-n">Free session for today already used</div>
+      </div>
+      <div class="inp-l">Session title</div>
+      <div class="inp" style="display:block">Biology — Cell Division</div>
+      <div class="inp-l">Subject</div>
+      <div class="inp" style="display:block">Biology</div>
+      <div class="inp-l">Grade / Class</div>
+      <div class="inp" style="display:block">Grade 11</div>
+      <div class="inp-l">Max students</div>
+      <div class="inp" style="display:block">30</div>
+      <div class="inp-l">Payment method</div>
+      <div style="background:#f9f8ff;border:1.5px solid #e8e4ff;border-radius:9px;padding:9px;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:6px;font-size:9px;color:#333;font-weight:600;margin-bottom:6px"><div style="width:10px;height:10px;border-radius:50%;background:#6c5ce7;border:2px solid #6c5ce7;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;background:#fff"></div></div>Visa / Mastercard</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:9px;color:#888;font-weight:600"><div style="width:10px;height:10px;border-radius:50%;border:1.5px solid #ddd"></div>FriMi / iPay</div>
+      </div>
+      <button class="btn-p">Pay LKR 500 &amp; start session</button>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 7. SHARE CODE -->
+<div class="phone-wrap">
+<div class="screen-label">07 · Share session code</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><button class="bk">← Back</button><div class="TB-t">Share session</div><div style="width:30px"></div></div>
+    <div class="sc" style="text-align:center">
+      <div style="font-size:9px;color:#aaa;margin-bottom:10px;line-height:1.6">Share the code or QR with your students so they can join.</div>
+      <div class="code-box">
+        <div class="code-l">6-digit join code</div>
+        <div class="code-n">483 719</div>
+        <button class="cpbtn">Copy code</button>
+        <div style="font-size:8px;color:#ccc;margin:8px 0">— or scan QR —</div>
+        <div style="display:flex;justify-content:center">
+          <div style="background:#fff;border:1px solid #e8e4ff;border-radius:9px;padding:7px;width:80px;height:80px;display:flex;align-items:center;justify-content:center">
+            <svg width="64" height="64" viewBox="0 0 56 56" fill="none">
+              <rect x="2" y="2" width="14" height="14" rx="2" fill="#111"/><rect x="3.5" y="3.5" width="11" height="11" rx="1" fill="white"/><rect x="5" y="5" width="8" height="8" fill="#111"/>
+              <rect x="40" y="2" width="14" height="14" rx="2" fill="#111"/><rect x="41.5" y="3.5" width="11" height="11" rx="1" fill="white"/><rect x="43" y="5" width="8" height="8" fill="#111"/>
+              <rect x="2" y="40" width="14" height="14" rx="2" fill="#111"/><rect x="3.5" y="41.5" width="11" height="11" rx="1" fill="white"/><rect x="5" y="43" width="8" height="8" fill="#111"/>
+              <rect x="20" y="3" width="3" height="3" fill="#111"/><rect x="25" y="3" width="3" height="3" fill="#111"/><rect x="20" y="8" width="3" height="3" fill="#111"/><rect x="25" y="8" width="6" height="3" fill="#111"/>
+              <rect x="20" y="20" width="3" height="3" fill="#111"/><rect x="25" y="20" width="6" height="3" fill="#111"/><rect x="20" y="25" width="3" height="3" fill="#111"/><rect x="29" y="25" width="3" height="3" fill="#111"/>
+              <rect x="34" y="20" width="3" height="3" fill="#111"/><rect x="39" y="20" width="3" height="3" fill="#111"/>
+              <rect x="39" y="34" width="3" height="3" fill="#111"/><rect x="44" y="34" width="6" height="3" fill="#111"/>
+              <rect x="39" y="43" width="3" height="3" fill="#111"/><rect x="45" y="43" width="5" height="3" fill="#111"/>
+              <rect x="20" y="39" width="3" height="3" fill="#111"/><rect x="25" y="39" width="3" height="3" fill="#111"/>
+              <rect x="20" y="44" width="6" height="3" fill="#111"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="row2" style="margin-bottom:8px">
+        <button class="btn-so">WhatsApp</button>
+        <button class="btn-so">Copy link</button>
+      </div>
+      <button class="btn-p">Open session view →</button>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 8. LIVE SESSION — TUTOR -->
+<div class="phone-wrap">
+<div class="screen-label">08 · Live session (tutor)</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><button class="bk">← Home</button><div style="text-align:center"><div class="TB-t">Physics Gr.11</div><div style="font-size:8px;color:#1D9E75;font-weight:700">● 5 students online</div></div><span style="font-size:9px;font-weight:700;color:#6c5ce7">Share</span></div>
+    <div class="ctrl">
+      <button class="btn-sa" style="flex:1">⏸ Pause</button>
+      <button class="btn-sr" style="flex:1">⏹ End</button>
+      <button class="btn-so" style="flex:.8;padding:5px">Code</button>
+    </div>
+    <div class="chat-area">
+      <div class="bub">
+        <div class="bf">Kavya S.</div>
+        <div class="bt">Can you explain Newton's 3rd law with a different example?</div>
+        <div class="btime">2:13 PM</div>
+        <div class="bacts"><span class="bact br2">✓ Read</span><span class="bact bi">Irrelevant</span><span class="bact bd">Delete</span></div>
+      </div>
+      <div class="bub">
+        <div class="bf">Ruhan M.</div>
+        <div class="bt">Formula for centripetal force?</div>
+        <div class="btime">2:15 PM</div>
+        <div class="bacts"><span class="rc">✓ Read</span></div>
+      </div>
+      <div class="bub">
+        <div class="bf">Anonymous</div>
+        <div class="bt">Will this be on the term exam?</div>
+        <div class="btime">2:17 PM</div>
+        <div class="bacts"><span class="bact br2">✓ Read</span><span class="bact bi">Irrelevant</span><span class="bact bd">Delete</span></div>
+      </div>
+      <div class="bub" style="opacity:.4">
+        <div class="bf">Dilshan P.</div>
+        <div class="bt">Sir can we take a break?</div>
+        <div class="btime">2:18 PM</div>
+        <div class="bacts"><span class="ic">Irrelevant</span></div>
+      </div>
+    </div>
+    <div class="ibar">
+      <div class="cinp" style="color:#bbb">Broadcast a reply...</div>
+      <div class="sbtn"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 9. STUDENT DASHBOARD -->
+<div class="phone-wrap">
+<div class="screen-label">09 · Student dashboard</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><div><div style="font-size:8px;color:#bbb;font-weight:700">Good afternoon,</div><div style="font-size:12px;font-weight:800;color:#111">Kavya S.</div></div><div class="av av-g">KS</div></div>
+    <div class="sc">
+      <div class="card">
+        <div style="font-size:8px;font-weight:700;color:#ccc;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">Joined session</div>
+        <div class="badge bg" style="margin-bottom:6px"><span class="ldot"></span>&nbsp;Live now</div>
+        <div class="h1" style="margin-bottom:1px">Physics — Grade 11</div>
+        <div class="sub" style="margin-bottom:8px">Arjun Sir · Code 483 719</div>
+        <button class="btn-p">Open session</button>
+      </div>
+      <button class="btn-o" style="margin-bottom:10px">+ Join a new session</button>
+      <div class="sec">My chit history</div>
+      <div class="li"><div><div class="li-t">Chemistry — Gr.10</div><div class="li-s">Apr 30 · 3 chits sent</div></div><span class="chev">›</span></div>
+      <div class="li"><div><div class="li-t">Maths — Gr.11</div><div class="li-s">Apr 28 · 2 chits sent</div></div><span class="chev">›</span></div>
+      <div class="li"><div><div class="li-t">Biology — Gr.10</div><div class="li-s">Apr 22 · 5 chits sent</div></div><span class="chev">›</span></div>
+    </div>
+    <div class="bnav">
+      <button class="nb on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#6c5ce7" stroke-width="2" fill="#f0eeff"/></svg><span class="nb-l">Home</span></button>
+      <button class="nb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M10 14L21 3M9 3H3v18h18v-6" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-l">Join</span></button>
+      <button class="nb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#ccc" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg><span class="nb-l">History</span></button>
+      <button class="nb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#ccc" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg><span class="nb-l">Profile</span></button>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 10. JOIN SESSION -->
+<div class="phone-wrap">
+<div class="screen-label">10 · Join session</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><button class="bk">← Back</button><div class="TB-t">Join session</div><div style="width:30px"></div></div>
+    <div class="sc">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:44px;height:44px;border-radius:14px;background:#f0eeff;border:1px solid #ddd8fd;margin:0 auto 10px;display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M10 14L21 3M9 3H3v18h18v-6" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:#111;margin-bottom:3px">Enter join code</div>
+        <div style="font-size:9px;color:#aaa">Ask your tutor for the 6-digit code</div>
+      </div>
+      <div class="join-big" style="font-size:18px;letter-spacing:6px;padding:9px">000 000</div>
+      <button class="btn-p" style="margin-bottom:10px">Join session</button>
+      <div class="divhr"></div>
+      <div style="text-align:center;font-size:9px;color:#ccc;font-weight:700;margin-bottom:8px">Or scan QR code</div>
+      <button class="btn-g" style="display:flex;align-items:center;justify-content:center;gap:6px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" stroke="#6c5ce7" stroke-width="1.8" stroke-linecap="round"/><rect x="7" y="7" width="4" height="4" rx="1" stroke="#6c5ce7" stroke-width="1.5"/><rect x="13" y="7" width="4" height="4" rx="1" stroke="#6c5ce7" stroke-width="1.5"/><rect x="7" y="13" width="4" height="4" rx="1" stroke="#6c5ce7" stroke-width="1.5"/><rect x="13" y="13" width="4" height="4" rx="1" stroke="#6c5ce7" stroke-width="1.5"/></svg>
+        Scan QR code
+      </button>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 11. STUDENT LIVE VIEW -->
+<div class="phone-wrap">
+<div class="screen-label">11 · Live session (student)</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><button class="bk">← Home</button><div style="text-align:center"><div class="TB-t">Physics Gr.11</div><div style="font-size:8px;color:#1D9E75;font-weight:700">● Live · Arjun Sir</div></div><div style="width:30px"></div></div>
+    <div class="chat-area">
+      <div style="text-align:center;background:#f9f8ff;border:1px solid #ede9ff;border-radius:8px;padding:5px 8px;font-size:8px;color:#9b8fef;font-weight:700;margin-bottom:10px">Only your sent chits are visible here</div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:7px"><div class="mybub"><div class="mytext">Can you explain Newton's 3rd law with a different example?</div><div class="myfooter"><span class="myrc">✓ Read</span><span class="mytime">2:13 PM</span></div></div></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:7px"><div class="mybub"><div class="mytext">Will this be on the term exam?</div><div class="myfooter"><span class="mytime">2:17 PM</span><span style="font-size:8px;color:#fca5a5;font-weight:700">Delete</span></div></div></div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:7px 9px;font-size:9px;color:#854F0B;font-weight:600;margin-bottom:7px">Your chit "Can we take a break?" was marked irrelevant.</div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:7px"><div class="mybub"><div class="mytext">What is the difference between mass and weight?</div><div class="myfooter"><span class="mytime">2:21 PM</span><span style="font-size:8px;color:#fca5a5;font-weight:700">Delete</span></div></div></div>
+    </div>
+    <div class="ibar">
+      <div class="cinp" style="color:#bbb">Type your question...</div>
+      <div class="sbtn sbtn-g"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- 12. PAST SESSION -->
+<div class="phone-wrap">
+<div class="screen-label">12 · Past session detail</div>
+<div class="phone"><div class="ph-inner">
+  <div class="sb"><div class="notch"></div><span class="sb-t">9:41</span><div class="sb-r"><svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="2.5" width="1.8" height="5.5" rx=".6" fill="#111"/><rect x="2.6" y="1.5" width="1.8" height="6.5" rx=".6" fill="#111"/><rect x="5.2" y=".5" width="1.8" height="7.5" rx=".6" fill="#111"/><rect x="7.8" y="0" width="1.8" height="8" rx=".6" fill="#111" opacity=".2"/></svg><svg width="14" height="7" viewBox="0 0 14 7"><rect x="0" y=".5" width="11.5" height="6" rx="1.8" fill="none" stroke="#111" stroke-width=".9"/><rect x="1" y="1.5" width="9" height="4" rx="1" fill="#111"/><rect x="12" y="2" width="1.5" height="3" rx=".6" fill="#111"/></svg></div></div>
+  <div class="scr">
+    <div class="TB"><button class="bk">← Back</button><div style="text-align:center"><div class="TB-t">Chemistry Gr.10</div><div style="font-size:8px;color:#bbb;font-weight:700">Apr 30 · Ended · 12 chits</div></div><div style="width:30px"></div></div>
+    <div class="tabs">
+      <div class="tab on">All (12)</div>
+      <div class="tab">Read (7)</div>
+      <div class="tab">Irrelevant (3)</div>
+    </div>
+    <div class="chat-area">
+      <div class="bub">
+        <div class="bf">Kavya S.</div>
+        <div class="bt">What is the valency of Oxygen?</div>
+        <div class="btime">3:05 PM</div>
+        <div class="bacts"><span class="rc">✓ Read</span></div>
+      </div>
+      <div class="bub">
+        <div class="bf">Ruhan M.</div>
+        <div class="bt">Can you write the photosynthesis equation on the board again?</div>
+        <div class="btime">3:09 PM</div>
+        <div class="bacts"><span class="rc">✓ Read</span></div>
+      </div>
+      <div class="bub" style="opacity:.4">
+        <div class="bf">Dilshan P.</div>
+        <div class="bt">Is the canteen open after class today?</div>
+        <div class="btime">3:12 PM</div>
+        <div class="bacts"><span class="ic">Irrelevant</span></div>
+      </div>
+      <div class="bub">
+        <div class="bf">Amaya T.</div>
+        <div class="bt">What are ionic bonds? How are they different from covalent?</div>
+        <div class="btime">3:14 PM</div>
+        <div class="bacts"><span class="rc">✓ Read</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+</div>
+</div>

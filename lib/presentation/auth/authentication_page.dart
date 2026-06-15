@@ -3,12 +3,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:raiseit/core/extension/them_extension.dart';
 import 'package:raiseit/core/utils/context_l10n.dart';
 import 'package:raiseit/data/repositories/auth_repository_impl.dart';
 import 'package:raiseit/domain/usecases/sign_in_with_google_usecase.dart';
 import 'package:raiseit/presentation/auth/auth_cubit.dart';
 import 'package:raiseit/presentation/auth/auth_state.dart';
 import 'package:raiseit/presentation/auth/social_login_button.dart';
+import 'package:raiseit/presentation/dashboard/ui/dashboard_screen.dart';
 
 class AuthenticationPage extends StatelessWidget {
   static const String routeName = '/authentication';
@@ -38,17 +40,17 @@ class _AuthenticationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    // final colorScheme = Theme.of(context).colorScheme;
+    // final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       body: SafeArea(
         child: BlocListener<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.status == AuthStatus.success) {
-              // Navigator.of(context).pushReplacementNamed(
-              //   PhoneVerificationPage.routeName,
-              // );
+              Navigator.of(context).pushReplacementNamed(
+                DashboardScreen.routeName,
+              );
             } else if (state.status == AuthStatus.failure) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(state.errorMessage ?? 'Error')),
@@ -63,17 +65,17 @@ class _AuthenticationView extends StatelessWidget {
                 const SizedBox(height: 32),
                 Text(
                   context.l10n.welcomeBack,
-                  style: textTheme.headlineMedium?.copyWith(
+                  style: context.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: colorScheme.primary,
+                    color: context.colorScheme.primary,
                   ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
                 Text(
                   context.l10n.authSubtitle,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onBackground.withOpacity(0.7),
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onBackground.withOpacity(0.7),
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -105,27 +107,27 @@ class _AuthenticationView extends StatelessWidget {
                   children: [
                     Text(
                       'By continuing, you agree to our ',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onBackground.withOpacity(0.6),
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: context.colorScheme.onBackground.withOpacity(0.6),
                       ),
                     ),
                     Text(
                       'Terms',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.primary,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: context.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       ' and ',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onBackground.withOpacity(0.6),
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: context.colorScheme.onBackground.withOpacity(0.6),
                       ),
                     ),
                     Text(
                       'Privacy Policy',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.primary,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: context.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

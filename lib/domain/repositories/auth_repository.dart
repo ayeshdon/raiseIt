@@ -3,6 +3,7 @@ import 'package:raiseit/domain/entities/app_user.dart';
 
 abstract class AuthRepository {
   Future<AppUser> signInWithGoogle();
+  AppUser? getCurrentUser();
 
   Future<void> startPhoneVerification({
     required String phoneNumber,

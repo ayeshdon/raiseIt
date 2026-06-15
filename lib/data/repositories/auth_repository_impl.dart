@@ -21,6 +21,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<AppUser> signInWithGoogle() async {
+    try {
+
     final googleUser = await _googleSignIn.signIn();
     if (googleUser == null) {
       throw Exception('Sign in cancelled by user');
@@ -87,6 +89,10 @@ class AuthRepositoryImpl implements AuthRepository {
         isNew: true,
       );
     }
+    } catch (e) {
+      debugPrint("Error signing out of Google: $e");
+      throw Exception('Failed to sign in with Google: $e');
+    }
   }
 
   @override
@@ -151,6 +157,20 @@ class AuthRepositoryImpl implements AuthRepository {
         'updatedAt': FieldValue.serverTimestamp(),
       },
       SetOptions(merge: true),
+    );
+  }
+
+  @override
+  AppUser? getCurrentUser() {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return null;
+
+    return AppUser(
+      id: user.uid,
+      email: user.email ?? "",
+      displayName: user.displayName,
+      photoUrl: user.photoURL,
+      isNew: false,
     );
   }
 }
